@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rozetka Scraper</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🕷 Rozetka Scraper</div>
+  <div class="sub" data-i18n="headerSub">Моніторинг парсингу в реальному часі</div>
+  <div class="lang-switch">
+    <button id="lang-uk" class="active" onclick="setLang('uk')">UA</button>
+    <button id="lang-en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="new-job">
+    <h2 data-i18n="newJobTitle">Новий парсинг</h2>
+    <div class="form-row">
+      <input
+        class="url-input"
+        id="url"
+        type="text"
+        placeholder="https://rozetka.com.ua/ua/mobile-phones/c80003/producer=apple/"
+      />
+      <input
+        class="pages-input"
+        id="maxPages"
+        type="number"
+        min="1"
+        data-i18n-placeholder="maxPagesPlaceholder"
+        placeholder="Макс. сторінок (∞)"
+      />
+      <button class="btn" onclick="startJob()" data-i18n="btnStart">▶ Запустити</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="s">
+      <div class="val" id="statTotal">0</div>
+      <div class="lbl" data-i18n="statTotal">Всього товарів</div>
+    </div>
+    <div class="s">
+      <div class="val" id="statJobs">0</div>
+      <div class="lbl" data-i18n="statJobs">Завдань</div>
+    </div>
+    <div class="s">
+      <div class="val" id="statRunning">0</div>
+      <div class="lbl" data-i18n="statRunning">Активних</div>
+    </div>
+    <div class="s">
+      <div class="val" id="statDone">0</div>
+      <div class="lbl" data-i18n="statDone">Завершених</div>
+    </div>
+  </div>
+
+  <div class="section-title" data-i18n="sectionJobs">Завдання</div>
+  <div id="jobsList">
+    <div class="empty" data-i18n="emptyJobs">
+      Поки немає завдань. Вставте посилання вище і натисніть «Запустити».
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
